@@ -1931,3 +1931,11 @@ function fwStart() {
   fw.next = fw.last + 700;
   fw.raf = requestAnimationFrame(fwTick);
 }
+
+// Start the music on her very first tap, click or key press anywhere on the page
+// (browsers block sound until the visitor interacts once)
+function firstTouchMusic() {
+  startMusic();
+  ["pointerup", "click", "keydown"].forEach(ev => window.removeEventListener(ev, firstTouchMusic));
+}
+["pointerup", "click", "keydown"].forEach(ev => window.addEventListener(ev, firstTouchMusic));
