@@ -102,6 +102,7 @@ h2 { font-size: clamp(1.6rem, 6vw, 2.4rem); }
   position: fixed;
   z-index: 9;
   background: #fff;
+  color: var(--ink);
   border: 3px solid var(--ink);
   border-radius: 16px;
   padding: 6px 12px;
@@ -1368,3 +1369,8 @@ body.finale .hug-wrap::before {
 @media (prefers-reduced-motion: reduce) {
   .fl, .fl-small, .bulb, .gift, .gbox { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* light panels keep dark text even when the page theme is dark */
+.game, .modal-card, .bubble, .game-card { color: var(--ink); }
+.game .sub, .game-card .sub, .modal-card .sub { color: #666; }
+.game h1, .game h2, .modal-card h2 { text-shadow: none; }

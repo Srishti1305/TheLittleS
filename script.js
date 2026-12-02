@@ -1230,10 +1230,11 @@ async function startMic() {
       audio: {
         echoCancellation: true,
         noiseSuppression: false,
-        autoGainControl: false,
+        autoGainControl: true,
       },
     });
     const ctx = getAudio();
+    try { await ctx.resume(); } catch (e) { /* ignore */ }
     const src = ctx.createMediaStreamSource(stream);
     const an = ctx.createAnalyser();
     an.fftSize = 1024;
@@ -1247,12 +1248,10 @@ async function startMic() {
       raf: 0,
       last: now,
       t0: now,
-      baseSum: 0,
-      baseN: 0,
-      thr: 0.09,
-      charge: 0,
-      blowing: false,
-    };
+      baseSum: 0, baseN: 0, thr: 0.03, charge: 0, blowing: false };
+    mic.hintTimer = setTimeout(() => {
+      if (mic) $("#micNote").textContent = "Can't hear the wind? Blow closer to the mic, or just tap the candles 🕯️";
+    }, 7000);
     duckMusic(true); // so the music doesn't count as "blowing"
     micBtn.classList.add("mic-live");
     micBtn.textContent = "🎤 Listening… blow now! 😮‍💨";
@@ -1278,7 +1277,7 @@ function micLoop(now) {
     // first moments: learn how noisy the room is
     mic.baseSum += rms;
     mic.baseN++;
-    mic.thr = Math.max(0.09, (mic.baseSum / mic.baseN) * 4);
+    mic.thr = Math.max(0.03, (mic.baseSum / mic.baseN) * 3.2);
   } else {
     const blowing = rms > mic.thr;
     if (blowing !== mic.blowing) {
@@ -1287,7 +1286,7 @@ function micLoop(now) {
     }
     if (blowing) {
       mic.charge += dt;
-      if (mic.charge >= 0.2) {
+      if (mic.charge >= 0.12) {
         mic.charge = 0;
         const flames = $$(".candle:not(.out)", cakeArt);
         extinguish(pick(flames));
@@ -1302,6 +1301,7 @@ function micLoop(now) {
 function stopMic() {
   if (!mic) return;
   cancelAnimationFrame(mic.raf);
+  clearTimeout(mic.hintTimer);
   try {
     mic.src.disconnect();
   } catch (err) {
