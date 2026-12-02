@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Happy Birthday 🐧</title>
+  <meta name="description" content="A little surprise is waiting for you 🎁🐧">
+  <meta name="theme-color" content="#0a1c4a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%A7%3C/text%3E%3C/svg%3E">
+  <!-- Link preview (WhatsApp, Instagram, etc.).
+       AFTER hosting, replace YOUR-SITE.netlify.app below with your real site address in BOTH places. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="A surprise for you, Princey! 🎁🐧">
+  <meta property="og:description" content="Tap to open. Something special is waiting for you 💙">
+  <meta property="og:image" content="https://YOUR-SITE.netlify.app/preview.jpg">
+  <meta property="og:url" content="https://YOUR-SITE.netlify.app/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="night">
+  <div id="sky" aria-hidden="true">
+    <div class="par p-far">
+      <div id="stars"></div>
+      <div class="moon"></div>
+    </div>
+    <div class="par p-mid">
+      <div class="aurora a1"></div>
+      <div class="aurora a2"></div>
+      <div class="aurora a3"></div>
+      <div class="curtain"></div>
+    </div>
+    <div class="par p-near">
+      <svg class="ridge far" viewBox="0 0 800 200" preserveAspectRatio="none"><path d="M0 200 L0 118 L70 68 L118 104 L190 38 L262 100 L332 60 L410 114 L482 50 L560 98 L640 56 L722 104 L800 66 L800 200 Z" fill="#1b2f6b" stroke="rgba(160,215,255,.4)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+      <svg class="ridge near" viewBox="0 0 800 200" preserveAspectRatio="none"><path d="M0 200 L0 108 Q100 66 200 106 T400 98 T600 94 T800 102 L800 200 Z" fill="#101f4d" stroke="rgba(170,225,255,.5)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+    </div>
+  </div>
+  <div id="room" aria-hidden="true"><div class="room-glow"></div><div id="lights"></div></div>
+  <div id="bunting" aria-hidden="true"></div>
+  <div id="floaties" aria-hidden="true"></div>
+  <div id="balloons" aria-hidden="true"></div>
+  <canvas id="fw" aria-hidden="true"></canvas>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div id="flash" aria-hidden="true"></div>
+  <button id="musicBtn" class="music-btn hidden" aria-label="Turn music on or off" title="Music on/off">🔊</button>
+
+  <main>
+    <!-- SCREEN 1: Welcome -->
+    <section id="welcome" class="screen active">
+      <div class="stage">
+        <div class="stage-pet">
+          <div class="rays" aria-hidden="true"></div>
+          <div class="halo" aria-hidden="true"></div>
+          <div class="floe" aria-hidden="true"></div>
+          <div class="pet" title="Tap me!">
+      <svg class="pet-art pet-track" data-hx="150" data-hy="122" data-max="4" viewBox="0 -10 300 300" role="img" aria-label="A penguin holding a Happy Birthday sign">
+        <!-- feet -->
+        <ellipse cx="112" cy="272" rx="30" ry="12" fill="#ffa94d" stroke="#222" stroke-width="3"/>
+        <ellipse cx="188" cy="272" rx="30" ry="12" fill="#ffa94d" stroke="#222" stroke-width="3"/>
+        <!-- body + belly -->
+        <ellipse cx="150" cy="172" rx="82" ry="108" fill="#2f3e5c" stroke="#222" stroke-width="4"/>
+        <ellipse cx="150" cy="204" rx="56" ry="70" fill="#fff"/>
+        <!-- face -->
+        <ellipse cx="124" cy="118" rx="27" ry="29" fill="#fff"/>
+        <ellipse cx="176" cy="118" rx="27" ry="29" fill="#fff"/>
+        <circle class="blink" cx="126" cy="116" r="7" fill="#222"/>
+        <circle class="blink" cx="174" cy="116" r="7" fill="#222"/>
+        <!-- sad brows + tears + joy sparkles (shown by the page's mood) -->
+        <path class="brow" d="M104 102 L142 89 M196 102 L158 89" fill="none" stroke="#222" stroke-width="4.5" stroke-linecap="round"/>
+        <path class="tear" d="M108 136 Q101 148 108 154 Q115 148 108 136 Z" fill="#7fd0ff" stroke="#222" stroke-width="2"/>
+        <path class="tear t2" d="M192 136 Q185 148 192 154 Q199 148 192 136 Z" fill="#7fd0ff" stroke="#222" stroke-width="2"/>
+        <text class="heart joy" x="36" y="90" font-size="30">✨</text>
+        <text class="heart joy" x="232" y="80" font-size="30" style="animation-delay:.5s">💖</text>
+        <path d="M136 136 Q150 126 164 136 Q150 160 136 136 Z" fill="#ffa94d" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="103" cy="140" r="9" fill="#ffb6c1" opacity="0.75"/>
+        <circle cx="197" cy="140" r="9" fill="#ffb6c1" opacity="0.75"/>
+        <!-- sign -->
+        <rect x="62" y="182" width="176" height="62" rx="10" fill="#fff8e1" stroke="#222" stroke-width="4"/>
+        <text x="150" y="209" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-weight="700" font-size="20" fill="#222">Happy</text>
+        <text x="150" y="233" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-weight="700" font-size="20" fill="#e0527a">Birthday!</text>
+        <!-- flippers holding the sign -->
+        <ellipse cx="66" cy="206" rx="15" ry="46" transform="rotate(12 66 206)" fill="#2f3e5c" stroke="#222" stroke-width="4"/>
+        <ellipse cx="234" cy="206" rx="15" ry="46" transform="rotate(-12 234 206)" fill="#2f3e5c" stroke="#222" stroke-width="4"/>
+        <!-- party hat -->
+        <path d="M128 70 L150 14 L172 70 Z" fill="#ffb6c1" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="150" cy="14" r="6" fill="#ffd166" stroke="#222" stroke-width="2"/>
+      </svg>
+      </div>
+        </div>
+      </div>
+
+      <h1 id="title">Hi! 🐧</h1>
+      <p class="ask">Are you ready for my surprise? 🎁</p>
+
+      <div class="buttons">
+        <button id="yesBtn" class="btn primary glow">Yes, I'm ready! 🐧</button>
+        <button id="noBtn" class="btn ghost">Not yet 🙈</button>
+      </div>
+      <p class="tap-hint">✨ Tap anywhere for a little magic ✨</p>
+    </section>
+
+    <!-- SCREEN 2: Gifts -->
+    <section id="gifts" class="screen">
+      <div class="pet" title="Tap me!">
+      <svg class="ice-art pet-track" data-hx="160" data-hy="74" data-max="2.5" viewBox="0 0 320 200" role="img" aria-label="A penguin on an ice floe holding a fish">
+        <!-- ice floe -->
+        <ellipse cx="160" cy="176" rx="148" ry="20" fill="#e3f4ff" stroke="#222" stroke-width="4"/>
+        <path d="M60 176 Q90 184 120 176 M200 178 Q230 186 262 176" fill="none" stroke="#b9dcf2" stroke-width="3" stroke-linecap="round"/>
+        <!-- feet -->
+        <ellipse cx="136" cy="168" rx="20" ry="8" fill="#ffa94d" stroke="#222" stroke-width="3"/>
+        <ellipse cx="184" cy="168" rx="20" ry="8" fill="#ffa94d" stroke="#222" stroke-width="3"/>
+        <!-- body + belly -->
+        <ellipse cx="160" cy="104" rx="50" ry="66" fill="#2f3e5c" stroke="#222" stroke-width="4"/>
+        <ellipse cx="160" cy="124" rx="34" ry="43" fill="#fff"/>
+        <!-- face -->
+        <ellipse cx="146" cy="72" rx="16" ry="17" fill="#fff"/>
+        <ellipse cx="174" cy="72" rx="16" ry="17" fill="#fff"/>
+        <circle class="blink" cx="147" cy="71" r="4.5" fill="#222"/>
+        <circle class="blink" cx="173" cy="71" r="4.5" fill="#222"/>
+        <path d="M152 82 Q160 76 168 82 Q160 96 152 82 Z" fill="#ffa94d" stroke="#222" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle cx="132" cy="88" r="6" fill="#ffb6c1" opacity="0.75"/>
+        <circle cx="188" cy="88" r="6" fill="#ffb6c1" opacity="0.75"/>
+        <!-- left flipper -->
+        <ellipse cx="106" cy="110" rx="10" ry="30" transform="rotate(14 106 110)" fill="#2f3e5c" stroke="#222" stroke-width="3.5"/>
+        <!-- fish being held up -->
+        <g transform="translate(236 54) rotate(-18)">
+          <polygon points="20,0 36,-11 36,11" fill="#8ecae6" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+          <ellipse cx="0" cy="0" rx="24" ry="12" fill="#8ecae6" stroke="#222" stroke-width="3"/>
+          <path d="M-4 -9 Q2 0 -4 9" fill="none" stroke="#4a9fd0" stroke-width="3" stroke-linecap="round"/>
+          <path d="M6 -8 Q12 0 6 8" fill="none" stroke="#4a9fd0" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="-14" cy="-3" r="2.5" fill="#222"/>
+        </g>
+        <!-- right flipper holding the fish -->
+        <ellipse cx="216" cy="92" rx="10" ry="30" transform="rotate(48 216 92)" fill="#2f3e5c" stroke="#222" stroke-width="3.5"/>
+        <!-- party hat -->
+        <path d="M148 42 L160 8 L172 42 Z" fill="#ffb6c1" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="160" cy="8" r="5" fill="#ffd166" stroke="#222" stroke-width="2"/>
+      </svg>
+      </div>
+
+      <h2>Pick a gift! 🎀</h2>
+      <p class="sub">Three little gifts, made just for you</p>
+
+      <div class="gift-row">
+        <button class="gift" data-gift="memories">
+          <span class="gbox">
+            <span class="gbody"></span>
+            <span class="lid"></span>
+            <span class="sparks"></span>
+          </span>
+          <span class="label">Gift 1</span>
+        </button>
+        <button class="gift" data-gift="message">
+          <span class="gbox">
+            <span class="gbody"></span>
+            <span class="lid"></span>
+            <span class="sparks"></span>
+          </span>
+          <span class="label">Gift 2</span>
+        </button>
+        <button class="gift" data-gift="surprise">
+          <span class="gbox">
+            <span class="gbody"></span>
+            <span class="lid"></span>
+            <span class="sparks"></span>
+          </span>
+          <span class="label">Gift 3</span>
+        </button>
+      </div>
+
+      <p id="progress" class="sub"></p>
+    </section>
+
+    <!-- SCREEN 3: Birthday cake -->
+    <section id="cake" class="screen">
+      <h2 id="cakeTitle">Time for the cake! 🎂</h2>
+      <p id="cakeSub" class="sub">Blow out the candles with your voice, or just tap them 🕯️</p>
+
+      <div class="cake-scene">
+        <div class="cake-glow"></div>
+      <svg id="cakeArt" class="cake-art" viewBox="0 0 300 260" role="img" aria-label="A birthday cake with five candles">
+        <!-- plate -->
+        <ellipse cx="150" cy="240" rx="128" ry="14" fill="#fff" stroke="#222" stroke-width="4"/>
+        <!-- bottom tier -->
+        <rect x="38" y="160" width="224" height="74" rx="14" fill="#ffc2d1" stroke="#222" stroke-width="4"/>
+        <g fill="#fff" stroke="#222" stroke-width="3">
+          <ellipse cx="68" cy="184" rx="11" ry="14"/>
+          <ellipse cx="112" cy="186" rx="10" ry="12"/>
+          <ellipse cx="188" cy="186" rx="10" ry="12"/>
+          <ellipse cx="232" cy="184" rx="11" ry="14"/>
+        </g>
+        <rect x="38" y="160" width="224" height="22" rx="11" fill="#fff" stroke="#222" stroke-width="4"/>
+        <!-- top tier -->
+        <rect x="72" y="102" width="156" height="62" rx="12" fill="#cfeaff" stroke="#222" stroke-width="4"/>
+        <g fill="#fff" stroke="#222" stroke-width="3">
+          <ellipse cx="104" cy="124" rx="9" ry="12"/>
+          <ellipse cx="150" cy="126" rx="9" ry="12"/>
+          <ellipse cx="196" cy="124" rx="9" ry="12"/>
+        </g>
+        <rect x="72" y="102" width="156" height="20" rx="10" fill="#fff" stroke="#222" stroke-width="4"/>
+        <!-- little penguin on the cake -->
+        <ellipse cx="143" cy="231" rx="6" ry="2.6" fill="#ffa94d" stroke="#222" stroke-width="1.5"/>
+        <ellipse cx="157" cy="231" rx="6" ry="2.6" fill="#ffa94d" stroke="#222" stroke-width="1.5"/>
+        <ellipse cx="150" cy="208" rx="16" ry="23" fill="#2f3e5c" stroke="#222" stroke-width="2.5"/>
+        <ellipse cx="150" cy="214" rx="10" ry="16" fill="#fff"/>
+        <circle cx="144.5" cy="201" r="3.6" fill="#fff"/>
+        <circle cx="155.5" cy="201" r="3.6" fill="#fff"/>
+        <circle cx="145" cy="201.5" r="1.8" fill="#222"/>
+        <circle cx="155" cy="201.5" r="1.8" fill="#222"/>
+        <path d="M146.5 206 Q150 203.5 153.5 206 Q150 212 146.5 206 Z" fill="#ffa94d" stroke="#222" stroke-width="1.4" stroke-linejoin="round"/>
+        <!-- candles are added by script.js -->
+        <g id="candles"></g>
+      </svg>
+        <div class="table"></div>
+      </div>
+
+      <p id="cakeMsg" class="ask hidden"></p>
+      <div class="buttons">
+        <button id="micBtn" class="btn primary">🎤 Blow with my voice</button>
+        <button id="toWishBtn" class="btn primary hidden">Make my wish ✨</button>
+      </div>
+      <p id="micNote" class="sub"></p>
+    </section>
+
+    <!-- SCREEN 4: Wish jar -->
+    <section id="wish" class="screen">
+      <h2>Your birthday wish 🌠</h2>
+      <p class="sub">Write it down and drop it in the jar. Only you will ever know it 🤫</p>
+
+      <div id="jarWrap" class="jar-wrap">
+        <svg class="jar-art" viewBox="0 0 230 280" role="img" aria-label="An empty glass wish jar">
+          <path d="M62 56 H168 V72 C200 88 206 114 206 144 V236 Q206 266 176 266 H54 Q24 266 24 236 V144 C24 114 30 88 62 72 Z" fill="rgba(255,255,255,0.55)" stroke="#222" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M44 150 Q42 132 54 118" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="0.9"/>
+          <path d="M42 176 V224" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="0.9"/>
+          <rect x="54" y="44" width="124" height="16" rx="7" fill="#fff" stroke="#222" stroke-width="4"/>
+          <rect x="62" y="98" width="106" height="36" rx="8" fill="#fff8e1" stroke="#222" stroke-width="3"/>
+          <text x="115" y="122" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-weight="700" font-size="17" fill="#222">Wishes ✨</text>
+          <g transform="rotate(-24 200 40)">
+            <rect x="170" y="22" width="62" height="20" rx="8" fill="#d9a066" stroke="#222" stroke-width="4"/>
+          </g>
+        </svg>
+        <div id="jarNotes" class="jar-notes"></div>
+      </div>
+
+      <div class="wish-bottom">
+        <div id="wishForm" class="wish-form">
+          <textarea id="wishInput" maxlength="140" rows="3" placeholder="Type your wish here…"></textarea>
+          <button id="wishBtn" class="btn primary">💌 Drop it in the jar</button>
+        </div>
+        <div id="wishDone" class="wish-done invisible">
+          <p id="wishMsg" class="ask">Your wish is safe in the jar 🌠💙</p>
+          <div class="buttons">
+            <button id="wishMore" class="btn ghost">Another wish ✍️</button>
+            <button id="toFinaleBtn" class="btn primary">Continue 🐧</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: Finale -->
+    <section id="finale" class="screen">
+      <div id="hugWrap" class="hug-wrap">
+        <svg class="hug-art" viewBox="-20 -10 360 300" role="img" aria-label="A happy penguin with open flippers ready for a big hug">
+          <!-- feet -->
+          <ellipse cx="124" cy="274" rx="30" ry="12" fill="#ffa94d" stroke="#222" stroke-width="3"/>
+          <ellipse cx="196" cy="274" rx="30" ry="12" fill="#ffa94d" stroke="#222" stroke-width="3"/>
+          <!-- flippers stretched out for a hug -->
+          <g class="arm l">
+            <path d="M96 158 L30 112" stroke="#222" stroke-width="36" stroke-linecap="round" fill="none"/>
+            <path d="M96 158 L30 112" stroke="#2f3e5c" stroke-width="28" stroke-linecap="round" fill="none"/>
+          </g>
+          <g class="arm r">
+            <path d="M224 158 L290 112" stroke="#222" stroke-width="36" stroke-linecap="round" fill="none"/>
+            <path d="M224 158 L290 112" stroke="#2f3e5c" stroke-width="28" stroke-linecap="round" fill="none"/>
+          </g>
+          <!-- body + belly -->
+          <ellipse cx="160" cy="172" rx="82" ry="108" fill="#2f3e5c" stroke="#222" stroke-width="4"/>
+          <ellipse cx="160" cy="204" rx="56" ry="70" fill="#fff"/>
+          <path d="M160 246 C128 222 136 192 160 206 C184 192 192 222 160 246 Z" fill="#ff8fa3" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+          <!-- face -->
+          <ellipse cx="134" cy="118" rx="27" ry="29" fill="#fff"/>
+          <ellipse cx="186" cy="118" rx="27" ry="29" fill="#fff"/>
+          <path d="M122 121 Q134 106 146 121" fill="none" stroke="#222" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M174 121 Q186 106 198 121" fill="none" stroke="#222" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M146 138 Q160 128 174 138 Q160 162 146 138 Z" fill="#ffa94d" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="113" cy="142" r="9" fill="#ffb6c1" opacity="0.75"/>
+          <circle cx="207" cy="142" r="9" fill="#ffb6c1" opacity="0.75"/>
+          <!-- party hat -->
+          <path d="M138 70 L160 14 L182 70 Z" fill="#ffb6c1" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="160" cy="14" r="6" fill="#ffd166" stroke="#222" stroke-width="2"/>
+          <!-- floating hearts -->
+          <text class="heart" x="-8" y="60" font-size="28">💖</text>
+          <text class="heart" x="300" y="50" font-size="24" style="animation-delay:0.8s">💙</text>
+          <text class="heart" x="296" y="210" font-size="26" style="animation-delay:1.5s">💖</text>
+          <text class="heart" x="-6" y="214" font-size="22" style="animation-delay:0.4s">💙</text>
+        </svg>
+      </div>
+
+      <h1 id="finaleTitle">Happy Birthday! 🎂</h1>
+      <p class="ask">Sending you the biggest penguin hug 🤗🐧💙</p>
+      <p class="sub">Tap the penguin for a hug</p>
+
+      <div class="buttons finale-buttons">
+        <button id="playBtn" class="btn primary">🐟 Catch the Fish</button>
+        <button id="replayBtn" class="btn ghost">🔁 Replay</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mini-game: Catch the Fish -->
+  <div id="game" class="game hidden" role="dialog" aria-modal="true" aria-label="Catch the Fish game">
+    <div class="game-hud">
+      <span id="gScore" class="pill">🐟 0</span>
+      <span id="gTime" class="pill">⏱ 20</span>
+      <button id="gQuit" class="close game-quit" aria-label="Quit game">✕</button>
+    </div>
+
+    <div id="gField" class="game-field">
+      <div id="gPet" class="game-pet" aria-hidden="true">
+        <svg viewBox="0 0 110 110">
+          <ellipse cx="42" cy="104" rx="14" ry="6" fill="#ffa94d" stroke="#222" stroke-width="2.5"/>
+          <ellipse cx="68" cy="104" rx="14" ry="6" fill="#ffa94d" stroke="#222" stroke-width="2.5"/>
+          <ellipse cx="55" cy="58" rx="36" ry="46" fill="#2f3e5c" stroke="#222" stroke-width="3"/>
+          <ellipse cx="55" cy="70" rx="24" ry="31" fill="#fff"/>
+          <ellipse cx="44" cy="38" rx="11" ry="12" fill="#fff"/>
+          <ellipse cx="66" cy="38" rx="11" ry="12" fill="#fff"/>
+          <circle cx="45" cy="39" r="3.4" fill="#222"/>
+          <circle cx="65" cy="39" r="3.4" fill="#222"/>
+          <path d="M49 47 Q55 43 61 47 Q55 57 49 47 Z" fill="#ffa94d" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="36" cy="52" r="4.5" fill="#ffb6c1" opacity="0.8"/>
+          <circle cx="74" cy="52" r="4.5" fill="#ffb6c1" opacity="0.8"/>
+          <ellipse cx="16" cy="66" rx="7" ry="20" transform="rotate(16 16 66)" fill="#2f3e5c" stroke="#222" stroke-width="2.5"/>
+          <ellipse cx="94" cy="66" rx="7" ry="20" transform="rotate(-16 94 66)" fill="#2f3e5c" stroke="#222" stroke-width="2.5"/>
+        </svg>
+      </div>
+    </div>
+
+    <div id="gStart" class="game-card">
+      <h3>🐟 Catch the Fish!</h3>
+      <p>Slide the penguin to catch the falling fish for 20 seconds. Golden fish are worth 3 points!</p>
+      <button id="gGo" class="btn primary">Start! 🐧</button>
+    </div>
+
+    <div id="gEnd" class="game-card hidden">
+      <h3>Time's up! ⏰</h3>
+      <p id="gResult"></p>
+      <p id="gBest" class="sub"></p>
+      <div class="buttons">
+        <button id="gAgain" class="btn primary">Play again</button>
+        <button id="gBack" class="btn ghost">Back</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Popup for opened gifts -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button id="closeModal" class="close" aria-label="Close">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
