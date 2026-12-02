@@ -45,7 +45,7 @@ const CONFIG = {
     },
     {
       title: "What I wish for you",
-      text: "I wish you big dreams, bigger laughs and people who love you as much as I do.\nWhatever comes, remember I am always on your side.",
+      text: "I wish you all the very best for all your future endeavours that includes cracking your CSE exam too.The intellience , hardwork and potential you possess is enough to make you reach the heights of success.I wish you all the happiness and love in the world. May you always be surrounded by people who love and care for you.",
     },
   ],
 };
