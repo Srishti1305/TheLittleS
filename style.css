@@ -1374,3 +1374,6 @@ body.finale .hug-wrap::before {
 .game, .modal-card, .bubble, .game-card { color: var(--ink); }
 .game .sub, .game-card .sub, .modal-card .sub { color: #666; }
 .game h1, .game h2, .modal-card h2 { text-shadow: none; }
+
+/* decorative glows must never block taps on buttons */
+.cake-glow, .room-glow, .halo, .rays, .floe { pointer-events: none; }
