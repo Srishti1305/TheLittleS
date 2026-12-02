@@ -13,32 +13,35 @@ const CONFIG = {
   photos: [
     {
       src: "images/image1.jpeg",
-      caption: "That one day we couldn't stop laughing",
+      caption: "Princey the Taj Conqueror 🐧",
     },
-    { src: "images/image2.jpeg", caption: "Our best trip" },
-    { src: "images/image3.jpeg", caption: "Cutest picture ever" },
-    { src: "images/image4.jpeg", caption: "Remember this?" },
-    { src: "images/image5.jpeg", caption: "Us being us" },
-    { src: "images/image6.jpeg", caption: "More memories to come!" },
+    { src: "images/image2.jpeg", caption: "Dadi has an eye on you dude 😂" },
+    { src: "images/image3.jpeg", caption: "The cutiepie 😘" },
+    { src: "images/image4.jpeg", caption: "The cake paglu😜" },
+    {
+      src: "images/image5.jpeg",
+      caption: "Really lacking the pictures with you..had to use this one!",
+    },
+    { src: "images/image6.jpeg", caption: "The perfect family !" },
   ],
 
   // Gift 2: your birthday message (each string is one paragraph)
   message: [
-    "Happy Birthday! 🎂",
-    "You are one of the most special people in my life. Thank you for every laugh, every silly memory and every time you made my day better.",
-    "I hope this year brings you everything you wish for. Stay as sweet and fun as a penguin sliding on the ice!",
+    "Happiest Birthday Darling! 🎂",
+    "Wishing you a day filled with love, laughter, and all the things that make you happiest (It does not mean to irritate your brother though!😁). You deserve nothing but the best on your special day and always.",
+    "I hope this year brings you everything you wish for. Stay as sweet and fun as a penguin sliding on the ice! 🐧",
   ],
 
   // Gift 3: your heart notes for her. Write as many as you like (2 or 3 works great).
   // Use \n for a new line inside a note.
   heartNotes: [
     {
-      title: "Why you mean so much to me",
-      text: "Princey, you are not just my cousin, you are my best friend, my partner in crime and my safe place.\nWith you I can be completely myself, and that is a rare gift.",
+      title: "You are a sweetheart dear!",
+      text: "Honestly telling you , if you would have asked me a few years back, I would have chosen you as a very rude person. But with time now, as I have interacted with you guys I can say that you are one of the sweetest persons I know. You are a sweetheart and I love you for that.",
     },
     {
-      title: "My favourite memory of us",
-      text: "Write about a moment you will always remember: a trip, a late-night talk, a silly joke that still makes you both laugh.\n(Replace this with your own memory.)",
+      title: "You are my favourite!",
+      text: "Once , I called you a favourite and we all know the mahabharat that happened after that.😂So , I will have to change my statement now , You are my second most favourite cousin! (The chaotic Ashu stands at first place 😜 , Don't tell him I said that though!)",
     },
     {
       title: "What I wish for you",
