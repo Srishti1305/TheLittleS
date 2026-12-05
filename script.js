@@ -44,7 +44,7 @@ const CONFIG = {
       text: "I wish you all the very best for all your future endeavours that includes cracking your CSE exam too.The intellience , hardwork and potential you possess is enough to make you reach the heights of success.I wish you all the happiness and love in the world. May you always be surrounded by people who love and care for you.",
     },
     {
-      title: "Why did I made this?",
+      title: "Why did I make this?",
       text: "So , basically one day while scrolling through youtube shorts I came across a video where a girl made a birthday surprise for her bestie and I thought of making one too..and the nearest birthday was of yours. So here it is, a small surprise for you on your birthday. Hope you like it.",
     },
   ],
