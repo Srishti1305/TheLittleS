@@ -15,7 +15,7 @@ const CONFIG = {
       src: "images/image1.jpeg",
       caption: "Princey the Taj Conqueror 🐧",
     },
-    { src: "images/image2.jpeg", caption: "Dadi has an eye on you dude 😂" },
+    { src: "images/image2.jpeg", caption: "Dadi had an eye on you dude 😂" },
     { src: "images/image3.jpeg", caption: "Really lacking the pictures with you..had to use this one!" },
     { src: "images/image4.jpeg", caption: "The cutiepie 😘" },
     {
